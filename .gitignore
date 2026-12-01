@@ -1,0 +1,17 @@
+
+# Environnement virtuel Python
+.venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Configuration locale de VS Code
+.vscode/
+
+# Fichiers générés
+outputs/*
+
+# Fichiers de configuration locaux
+.env
