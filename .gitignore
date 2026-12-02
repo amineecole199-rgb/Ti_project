@@ -15,3 +15,8 @@ outputs/*
 
 # Fichiers de configuration locaux
 .env
+# Vidéos de test et poids de modèles lourds
+data/
+*.mp4
+*.avi
+*.h5
