@@ -70,7 +70,7 @@ if __name__ == "__main__":
     detector = MultiFaceDetector(confidence_threshold=0.85)
     
     # Mettre le chemin d'une vidéo enregistrée (ou 0 pour la webcam)
-    video_source = "data/cours_test.mp4" 
+    video_source = "data/8198517-hd_1920_1080_25fps.mp4" 
     cap = cv2.VideoCapture(video_source)
 
     if not cap.isOpened():
