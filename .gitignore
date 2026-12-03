@@ -12,11 +12,15 @@ __pycache__/
 
 # Fichiers générés
 outputs/*
+!outputs/.gitkeep
+!outputs/confusion_matrix_vit.png
 
 # Fichiers de configuration locaux
 .env
+
 # Vidéos de test et poids de modèles lourds
 data/
 *.mp4
 *.avi
 *.h5
+models/*.pth
