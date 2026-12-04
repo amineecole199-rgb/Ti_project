@@ -58,6 +58,13 @@ class EmotionClassifier:
         return emotion, confidence.item()
 
 # Petit bloc de test rapide si vous exécutez ce fichier directement
+_default_classifier = None
+
+def predict_emotion(face_bgr):
+    global _default_classifier
+    if _default_classifier is None:
+        _default_classifier = EmotionClassifier(model_path="models/best_cnn_fer2013.pth", model_type="cnn")
+    return _default_classifier.predict(face_bgr)
 if __name__ == "__main__":
     classifier = EmotionClassifier(model_path="models/best_cnn_fer2013.pth", model_type="cnn")
     print("Modèle chargé avec succès sur :", classifier.device)

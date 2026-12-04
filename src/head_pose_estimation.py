@@ -1,4 +1,3 @@
-
 import cv2
 import numpy as np
 
@@ -6,7 +5,7 @@ import numpy as np
 def estimate_head_pose(landmarks, image_width, image_height):
     """
     Estime l'orientation de la tête à partir des landmarks MediaPipe.
-    Retourne yaw, pitch et roll en degrés.
+    Retourne yaw, pitch et roll en degrés, recentrés autour de 0°.
     """
 
     # Sélection de 6 landmarks importants
@@ -62,6 +61,17 @@ def estimate_head_pose(landmarks, image_width, image_height):
     pitch = angles[0]
     yaw = angles[1]
     roll = angles[2]
+
+    # Correction du décalage de 180° dû au repère OpenCV
+    if pitch > 90:
+        pitch -= 180
+    elif pitch < -90:
+        pitch += 180
+
+    if roll > 90:
+        roll -= 180
+    elif roll < -90:
+        roll += 180
 
     return {
         "yaw": float(yaw),

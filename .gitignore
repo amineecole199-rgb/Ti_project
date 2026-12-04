@@ -1,26 +1,16 @@
-
-# Environnement virtuel Python
+# Environnement virtuel et cache Python
+venv/
 .venv/
-
-# Fichiers temporaires Python
 __pycache__/
 *.pyc
-*.pyo
 
-# Configuration locale de VS Code
-.vscode/
+# Vidéos lourdes et modèles IA (trop volumineux pour GitHub)
+data/*.mp4
+data/*.avi
+models/*.task
+models/*.h5
+models/*.pb
 
-# Fichiers générés
-outputs/*
-!outputs/.gitkeep
-!outputs/confusion_matrix_vit.png
-
-# Fichiers de configuration locaux
-.env
-
-# Vidéos de test et poids de modèles lourds
-data/
-*.mp4
-*.avi
-*.h5
-models/*.pth
+# Fichiers temporaires système
+.DS_Store
+Thumbs.db

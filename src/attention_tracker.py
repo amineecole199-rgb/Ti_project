@@ -4,10 +4,14 @@ import mediapipe as mp
 import threading
 from pathlib import Path
 
-from face_detector import MultiFaceDetector
-from head_pose_estimation import estimate_head_pose
-from gaze_tracking import estimate_gaze_direction
-
+try:
+    from src.face_detector import MultiFaceDetector
+    from src.head_pose_estimation import estimate_head_pose
+    from src.gaze_tracking import estimate_gaze_direction
+except ImportError:
+    from face_detector import MultiFaceDetector
+    from head_pose_estimation import estimate_head_pose
+    from gaze_tracking import estimate_gaze_direction
 
 class AttentionTracker:
 
